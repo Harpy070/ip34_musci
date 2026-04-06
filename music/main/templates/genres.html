@@ -1,0 +1,29 @@
+{% extends "base.html"%}
+{% block title %}Жанры{% endblock title %}
+{% block content %}
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Название</th>
+                <th>Название на англ.</th>
+                <th>Описание</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for g in genres %}
+                <tr>
+                    <td>{{g.id}}</td>
+                    <td>{{g.title}}</td>
+                    <td>{{g.eng_title}}</td>
+                    <td>{{g.description}}</td>
+                    <td><a href="/editgenre/{{g.id}}">Редактировать аккаунт в стиме</a></td>
+                    <td><a href="/deletegenre/{{g.id}}">Удалить доту</a></td>
+                </tr>
+                {% endfor %}
+        </tbody>
+    </table>
+    <a href="/add_genre">Добавить че-нить</a>
+{% endblock content %}

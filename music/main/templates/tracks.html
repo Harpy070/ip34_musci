@@ -1,0 +1,37 @@
+{% extends "base.html"%}
+{% block title %}Жанры{% endblock title %}
+{% block content %}
+    <table>
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Название</th>
+                <th>Название на англ.</th>
+                <th>Описание</th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tracks %}
+                <tr>
+                    <td>{{t.id}}</td>
+                    <td>
+                    {% if t.audio_file %}
+                           <audio src="{{ t.audio_file.url }}" controls></audio>
+                    {% endif %}
+                   <br>
+                    {{ t.title }}
+                </td>
+                <td>{{t.duration}}</td>
+                <!-- <td>
+                    {% for g in t.genres.all %}
+                        {{g.title}}
+                    {% endfor %}
+                </td> -->
+                    <td><a href="/edittrack/{{t.id}}">Редактировать</a></td>
+                    <td><a href="/deletetrack/{{t.id}}">Удалить</a></td>
+                </tr>
+                {% endfor %}
+        </tbody>
+</table>
